@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1 Aninho da Lívia - Minha Primeira Volta ao Sol</title>
+    
+    <!-- Fontes que combinam com o convite -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Playball&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-sky: #d8e8f0;
+            --text-gold: #d99b3d;
+            --text-coral: #eb7f72;
+            --text-dark: #44403c;
+            --ribbon-peach: #f6b29e;
+            --border-dashed: #e8cc8e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background-color: var(--bg-sky);
+            /* Fundo de aquarela para combinar com as bordas da imagem */
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(255,255,255,0.6) 0%, rgba(216, 232, 240, 1) 100%);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* --- ANIMAÇÃO DE ESTRELAS CAINDO --- */
+        .stars-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            color: #fcd34d;
+            font-size: 1rem;
+            opacity: 0;
+            animation: fall linear infinite;
+            text-shadow: 0 0 5px rgba(252, 211, 77, 0.5);
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- CONTAINER PRINCIPAL (A IMAGEM) --- */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .invitation-wrapper {
+            position: relative;
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            /* Animação sutil de flutuação */
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .invitation-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+        }
+
+        /* --- SOL BRILHANDO (Overlay na imagem) --- */
+        .sun-glow {
+            position: absolute;
+            top: -5%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(253, 224, 71, 0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { opacity: 0.5; transform: translateX(-50%) scale(0.9); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+        }
+
+        /* --- ÁREA DE AÇÕES (Abaixo da imagem) --- */
+        .actions-area {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid #fff;
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin-top: 30px;
+            width: 90%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        /* Contador */
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .countdown-box {
+            background: #fff;
+            border: 1px dashed var(--border-dashed);
+            border-radius: 10px;
+            padding: 10px;
+            min-width: 65px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .countdown-number {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-coral);
+            font-family: 'Lora', serif;
+        }
+
+        .countdown-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: var(--text-gold);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* Botão RSVP */
+        .btn-rsvp {
+            background: linear-gradient(135deg, var(--text-coral), #f49a8f);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-family: 'Lora', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(235, 127, 114, 0.4);
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .btn-rsvp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(235, 127, 114, 0.6);
+        }
+
+        /* --- MODAIS --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.4);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: #fdfbf7; /* Cor do fundo do convite */
+            padding: 30px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-dashed);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .modal-title {
+            font-family: 'Playball', cursive;
+            color: var(--text-gold);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Lora', serif;
+            font-size: 1rem;
+        }
+
+        .member-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .member-row .form-control { margin-bottom: 0; }
+        .member-row select { width: 120px; flex-shrink: 0; }
+
+        .btn-modal {
+            background-color: var(--text-gold);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-family: 'Lora', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+        
+        .btn-modal:hover { background-color: #c4872d; }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-gold);
+            border: 1.5px dashed var(--text-gold);
+            margin-bottom: 15px;
+        }
+
+        /* Admin Icon */
+        .admin-btn {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.7);
+            border: 1px solid var(--border-dashed);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0.5;
+            transition: 0.3s;
+            z-index: 100;
+        }
+
+        .admin-btn:hover { opacity: 1; }
+
+        /* Admin Stats */
+        .stats-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border-dashed);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-coral);
+            font-family: 'Playball', cursive;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        /* Responsividade */
+        @media (max-width: 500px) {
+            .actions-area { width: 100%; padding: 20px 15px; }
+            .member-row { flex-direction: column; gap: 5px; margin-bottom: 15px; }
+            .member-row select { width: 100%; }
+            .countdown-container { gap: 5px; }
+            .countdown-box { min-width: 55px; padding: 8px; }
+            .countdown-number { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Container de Estrelas Caindo -->
+    <div class="stars-container" id="starsContainer"></div>
+
+    <div class="main-container">
+        <!-- A Imagem do Convite com animação -->
+        <div class="invitation-wrapper">
+            <!-- O SOL BRILHANDO (Efeito de luz sobre a imagem) -->
+            <div class="sun-glow"></div>
+            
+            <!-- Substitua "convite.jpg" pelo nome do arquivo da sua imagem salva -->
+            <img src="convite.jpg" alt="Convite Lívia" class="invitation-image">
+        </div>
+
+        <!-- Área abaixo da imagem com Contador e Botões -->
+        <div class="actions-area">
+            <!-- Contador Regressivo -->
+            <div class="countdown-container" id="countdown">
+                <div class="countdown-box">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Dias</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Horas</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Min</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Seg</div>
+                </div>
+            </div>
+
+            <!-- Botão de Confirmação -->
+            <button class="btn-rsvp" onclick="openModal('rsvpModal')">Confirmar Presença</button>
+        </div>
+    </div>
+
+    <!-- Botão Admin -->
+    <button class="admin-btn" onclick="promptAdmin()">⚙️</button>
+
+    <!-- Modal RSVP -->
+    <div class="modal-overlay" id="rsvpModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('rsvpModal')">×</button>
+            <h3 class="modal-title">Confirmar Presença</h3>
+            
+            <form id="rsvpForm">
+                <div id="membersList">
+                    <div class="member-row">
+                        <input type="text" class="form-control member-name" placeholder="Nome do convidado" required>
+                        <select class="form-control member-type" required>
+                            <option value="adulto">Adulto</option>
+                            <option value="crianca">Criança</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn-modal btn-secondary" onclick="addMemberInput()">
+                    + Adicionar membro da família
+                </button>
+
+                <button type="submit" class="btn-modal">Enviar Confirmação</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Sucesso -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content" style="text-align: center;">
+            <button class="close-btn" onclick="closeModal('successModal')">×</button>
+            <h3 class="modal-title" style="color: #22c55e;">Tudo Certo! 🎉</h3>
+            <p style="margin-bottom: 20px; font-family: 'Lora', serif;">Sua presença foi confirmada com sucesso. Mal podemos esperar para celebrar com você!</p>
+            <button class="btn-modal" onclick="closeModal('successModal')">Fechar</button>
+        </div>
+    </div>
+
+    <!-- Modal Admin -->
+    <div class="modal-overlay" id="adminModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('adminModal')">×</button>
+            <h3 class="modal-title">Painel dos Pais</h3>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-geral">0</div>
+                    <div class="stat-label">Total Pessoas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="total-adultos">0</div>
+                    <div class="stat-label">Adultos</div>
+                </div>
+                <div class="stat-card" style="grid-column: span 2; background: #f0fdf4;">
+                    <div class="stat-number" id="total-criancas">0</div>
+                    <div class="stat-label">Crianças</div>
+                </div>
+            </div>
+
+            <button class="btn-modal btn-secondary" onclick="clearData()" style="margin-top: 20px; border-color: #ef4444; color: #ef4444;">
+                Limpar todos os dados
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- GERADOR DE ESTRELAS CAINDO ---
+        function createStars() {
+            const container = document.getElementById('starsContainer');
+            const starCount = 30; // Quantidade de estrelas na tela
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.innerHTML = '★'; // Símbolo da estrela
+                
+                // Posição horizontal aleatória
+                star.style.left = Math.random() * 100 + 'vw';
+                
+                // Tamanho aleatório
+                const size = Math.random() * 1.5 + 0.5; // entre 0.5rem e 2rem
+                star.style.fontSize = size + 'rem';
+                
+                // Duração da animação aleatória (entre 5s e 15s)
+                star.style.animationDuration = Math.random() * 10 + 5 + 's';
+                
+                // Atraso inicial aleatório para não caírem todas juntas
+                star.style.animationDelay = Math.random() * 5 + 's';
+                
+                container.appendChild(star);
+            }
+        }
+        createStars();
+
+        // --- CONTADOR REGRESSIVO ---
+        const eventDate = new Date("Jan 30, 2027 14:00:00").getTime();
+
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                document.getElementById("countdown").innerHTML = "<h3 style='color:var(--text-coral);font-family:Playball'>O grande dia chegou! 🎉</h3>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+        }, 1000);
+
+        // --- CONTROLE DE MODAIS ---
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        // --- ADICIONAR MEMBROS ---
+        function addMemberInput() {
+            const container = document.getElementById('membersList');
+            const div = document.createElement('div');
+            div.className = 'member-row';
+            div.innerHTML = `
+                <input type="text" class="form-control member-name" placeholder="Nome do convidado" required>
+                <select class="form-control member-type" required>
+                    <option value="adulto">Adulto</option>
+                    <option value="crianca">Criança</option>
+                </select>
+            `;
+            container.appendChild(div);
+        }
+
+        // --- ENVIAR RSVP ---
+        document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const names = document.querySelectorAll('.member-name');
+            const types = document.querySelectorAll('.member-type');
+            
+            let rsvps = JSON.parse(localStorage.getItem('livia_rsvps')) || [];
+
+            for(let i = 0; i < names.length; i++) {
+                if(names[i].value.trim() !== "") {
+                    rsvps.push({
+                        nome: names[i].value.trim(),
+                        tipo: types[i].value
+                    });
+                }
+            }
+
+            localStorage.setItem('livia_rsvps', JSON.stringify(rsvps));
+            
+            // Resetar form
+            this.reset();
+            document.getElementById('membersList').innerHTML = `
+                <div class="member-row">
+                    <input type="text" class="form-control member-name" placeholder="Nome do convidado" required>
+                    <select class="form-control member-type" required>
+                        <option value="adulto">Adulto</option>
+                        <option value="crianca">Criança</option>
+                    </select>
+                </div>
+            `;
+            
+            closeModal('rsvpModal');
+            openModal('successModal');
+        });
+
+        // --- ADMIN ---
+        function promptAdmin() {
+            const password = prompt("Digite a senha de administrador:");
+            if (password === "admin123") {
+                updateAdminStats();
+                openModal('adminModal');
+            } else if (password !== null) {
+                alert("Senha incorreta!");
+            }
+        }
+
+        function updateAdminStats() {
+            let rsvps = JSON.parse(localStorage.getItem('livia_rsvps')) || [];
+            let adultos = 0;
+            let criancas = 0;
+
+            rsvps.forEach(pessoa => {
+                if (pessoa.tipo === 'adulto') adultos++;
+                if (pessoa.tipo === 'crianca') criancas++;
+            });
+
+            document.getElementById('total-geral').innerText = adultos + criancas;
+            document.getElementById('total-adultos').innerText = adultos;
+            document.getElementById('total-criancas').innerText = criancas;
+        }
+
+        function clearData() {
+            if(confirm("Tem certeza que deseja apagar TODAS as confirmações?")) {
+                localStorage.removeItem('livia_rsvps');
+                updateAdminStats();
+                alert("Dados apagados com sucesso.");
+            }
+        }
+    </script>
+</body>
+</html>
