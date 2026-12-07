@@ -97,20 +97,14 @@
             text-align: center;
         }
 
-        /* Textos do Contador */
         .countdown-title {
-            font-family: 'Playball', cursive;
-            font-size: 1.8rem;
-            color: var(--text-coral);
-            margin-bottom: 10px;
+            font-family: 'Playball', cursive; font-size: 1.8rem;
+            color: var(--text-coral); margin-bottom: 10px;
         }
 
         .countdown-subtitle {
-            font-family: 'Playball', cursive;
-            font-size: 1.8rem;
-            color: var(--text-gold);
-            margin-top: 10px;
-            margin-bottom: 20px;
+            font-family: 'Playball', cursive; font-size: 1.8rem;
+            color: var(--text-gold); margin-top: 10px; margin-bottom: 20px;
         }
 
         .countdown-container { display: flex; justify-content: center; gap: 10px; }
@@ -185,10 +179,56 @@
 
         .admin-btn:hover { opacity: 1; }
         
+        /* Stats e Lista Admin */
         .stats-container { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
         .stat-card { background: white; border: 1px solid var(--border-dashed); padding: 15px; border-radius: 15px; text-align: center; }
         .stat-number { font-size: 2rem; font-weight: bold; color: var(--text-coral); font-family: 'Playball', cursive; }
         .stat-label { font-size: 0.8rem; color: #666; text-transform: uppercase; }
+
+        .guest-list-title {
+            font-family: 'Lora', serif;
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-top: 25px;
+            margin-bottom: 10px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .guest-list-container {
+            max-height: 200px; /* Altura máxima com scroll */
+            overflow-y: auto;
+            border: 1px dashed var(--border-dashed);
+            border-radius: 10px;
+            padding: 5px 10px;
+            background: #fff;
+        }
+
+        .guest-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 0.95rem;
+        }
+
+        .guest-item:last-child { border-bottom: none; }
+        
+        .guest-name { font-weight: 500; color: var(--text-dark); }
+        .guest-type { font-size: 0.8rem; color: #888; margin-left: 5px; }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #ef4444;
+            padding: 0 5px;
+            transition: transform 0.2s;
+        }
+
+        .btn-delete:hover { transform: scale(1.2); }
 
         @media (max-width: 500px) {
             .actions-area { width: 100%; padding: 20px 15px; }
@@ -212,7 +252,6 @@
         </div>
 
         <div class="actions-area">
-            <!-- Textos adicionados -->
             <h3 class="countdown-title">Faltam</h3>
             
             <div class="countdown-container" id="countdown">
@@ -284,6 +323,7 @@
             <button class="close-btn" onclick="closeModal('adminModal')">×</button>
             <h3 class="modal-title">Painel dos Pais</h3>
             
+            <!-- Resumo de Estatísticas -->
             <div class="stats-container">
                 <div class="stat-card">
                     <div class="stat-number" id="total-geral">0</div>
@@ -299,6 +339,12 @@
                 </div>
             </div>
 
+            <!-- Lista de Convidados -->
+            <h4 class="guest-list-title">Lista de Confirmados:</h4>
+            <div class="guest-list-container" id="guestList">
+                <!-- Preenchido via JavaScript -->
+            </div>
+
             <button class="btn-modal btn-secondary" onclick="clearData()" style="margin-top: 20px; border-color: #ef4444; color: #ef4444;">
                 Limpar todos os dados (Cuidado!)
             </button>
@@ -311,7 +357,7 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
         import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
-        // 2. Configuração do Firebase (Suas credenciais)
+        // 2. Configuração do Firebase
         const firebaseConfig = {
             apiKey: "AIzaSyAIIgTGRB_9PnfvPuVta6-Z3TO6YIpBTus",
             authDomain: "liviafaz1.firebaseapp.com",
@@ -322,7 +368,7 @@
             appId: "1:95926288693:web:fd32bcd6cc28ae1a960c7c"
         };
 
-        // 3. Inicializando Firebase e Database
+        // 3. Inicializando Firebase
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
         const rsvpRef = ref(db, 'rsvps'); // Nó onde os dados serão salvos
@@ -361,7 +407,7 @@
             document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000).toString().padStart(2, '0');
         }, 1000);
 
-        // --- CONTROLE DE MODAIS (Expostos globalmente para o HTML) ---
+        // --- CONTROLE DE MODAIS ---
         window.openModal = function(id) { document.getElementById(id).style.display = 'flex'; }
         window.closeModal = function(id) { document.getElementById(id).style.display = 'none'; }
 
@@ -391,7 +437,6 @@
             const names = document.querySelectorAll('.member-name');
             const types = document.querySelectorAll('.member-type');
             
-            // Salva cada membro individualmente no Firebase
             let promises = [];
             for(let i = 0; i < names.length; i++) {
                 if(names[i].value.trim() !== "") {
@@ -405,7 +450,6 @@
             }
 
             Promise.all(promises).then(() => {
-                // Sucesso
                 this.reset();
                 document.getElementById('membersList').innerHTML = `
                     <div class="member-row">
@@ -430,7 +474,7 @@
             });
         });
 
-        // --- ADMIN E ESTATÍSTICAS ---
+        // --- ADMIN: LER DADOS E MONTAR LISTA ---
         window.promptAdmin = function() {
             const password = prompt("Digite a senha de administrador:");
             if (password === "admin123") {
@@ -440,29 +484,65 @@
             }
         }
 
-        // Escuta o banco em tempo real para atualizar os números no painel Admin
         onValue(rsvpRef, (snapshot) => {
             const data = snapshot.val();
             let adultos = 0;
             let criancas = 0;
+            const listContainer = document.getElementById('guestList');
+            
+            // Limpa a lista atual antes de renderizar a nova
+            listContainer.innerHTML = ''; 
 
             if (data) {
-                Object.values(data).forEach(pessoa => {
+                // Object.entries transforma o objeto do Firebase em um array [chave, valor]
+                Object.entries(data).forEach(([key, pessoa]) => {
                     if (pessoa.tipo === 'adulto') adultos++;
                     if (pessoa.tipo === 'crianca') criancas++;
+
+                    // Cria o elemento HTML de cada linha
+                    const item = document.createElement('div');
+                    item.className = 'guest-item';
+                    const tipoTexto = pessoa.tipo === 'adulto' ? 'Adulto' : 'Criança';
+                    
+                    item.innerHTML = `
+                        <div>
+                            <span class="guest-name">${pessoa.nome}</span>
+                            <span class="guest-type">(${tipoTexto})</span>
+                        </div>
+                        <button class="btn-delete" onclick="deleteGuest('${key}')" title="Excluir convidado">🗑️</button>
+                    `;
+                    listContainer.appendChild(item);
                 });
+            } else {
+                listContainer.innerHTML = '<p style="text-align: center; color: #888; font-size: 0.9rem; padding: 10px;">Nenhuma confirmação ainda.</p>';
             }
 
+            // Atualiza os contadores do topo
             document.getElementById('total-geral').innerText = adultos + criancas;
             document.getElementById('total-adultos').innerText = adultos;
             document.getElementById('total-criancas').innerText = criancas;
         });
 
-        // --- LIMPAR DADOS ---
+        // --- ADMIN: EXCLUIR CONVIDADO INDIVIDUAL ---
+        window.deleteGuest = function(id) {
+            if (confirm("Tem certeza que deseja excluir esta confirmação?")) {
+                // Cria a referência direta para este item específico usando o ID (key)
+                const guestRef = ref(db, 'rsvps/' + id);
+                
+                remove(guestRef).then(() => {
+                    // A lista será atualizada automaticamente pelo onValue acima
+                }).catch((error) => {
+                    alert("Erro ao excluir. Verifique sua conexão.");
+                    console.error(error);
+                });
+            }
+        }
+
+        // --- ADMIN: LIMPAR TODOS OS DADOS ---
         window.clearData = function() {
             if(confirm("ATENÇÃO: Deseja apagar TODAS as confirmações do banco de dados? Isso não pode ser desfeito.")) {
                 remove(rsvpRef).then(() => {
-                    alert("Dados apagados com sucesso.");
+                    alert("Todos os dados foram apagados.");
                 }).catch((error) => {
                     alert("Erro ao apagar dados. Verifique as permissões do Firebase.");
                 });
